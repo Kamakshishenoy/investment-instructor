@@ -1,3 +1,6 @@
+import Link from "next/link";
+import SiteHeader from "./site-header";
+
 const newsItems = [
   {
     category: "Market Update",
@@ -25,22 +28,8 @@ const newsItems = [
 export default function NewsPage() {
   return (
     <main className="page-shell">
-      <header className="topbar">
-        <nav className="nav container">
-          <div className="brand-wrap">
-            <div className="brand-mark">I</div>
-            <div className="brand-name">Investment Instructor</div>
-          </div>
-
-          <div className="nav-links">
-            <a href="/">Home</a>
-            <a href="/investments">Investments</a>
-            <a href="/news">Latest News</a>
-          </div>
-
-          <button className="primary-button small-button">Get Started</button>
-        </nav>
-      </header>
+      <div className="site-surface">
+      <SiteHeader />
 
       <section className="section-wrap alt-section">
         <div className="container">
@@ -49,24 +38,28 @@ export default function NewsPage() {
               <span className="eyebrow">Latest news</span>
               <h2>Stay informed on market trends and investment insights.</h2>
             </div>
-            <button className="secondary-button">View all articles</button>
+            <Link className="secondary-button" href="/investments">
+              Explore investments
+            </Link>
           </div>
 
           <div className="news-grid">
             {newsItems.map((item) => (
-              <article key={item.title} className="news-card">
+              <article
+                key={item.title}
+                id={item.category.toLowerCase().replace(/\s+/g, "-")}
+                className="news-card"
+              >
                 <span className="news-category">{item.category}</span>
                 <span className="news-date">{item.date}</span>
                 <h3>{item.title}</h3>
                 <p>{item.summary}</p>
-                <a href="#" className="news-link">
-                  Read article →
-                </a>
               </article>
             ))}
           </div>
         </div>
       </section>
+      </div>
     </main>
   );
 }

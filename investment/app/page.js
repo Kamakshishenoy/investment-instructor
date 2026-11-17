@@ -1,4 +1,5 @@
-import Image from "next/image";
+import Link from "next/link";
+import SiteHeader from "./site-header";
 
 const investmentOptions = [
 	{
@@ -8,6 +9,8 @@ const investmentOptions = [
 		description:
 			"Invest in strong companies with long-term potential and diversified sector exposure.",
 		tag: "High growth",
+		actionHref: "/calculator?category=stocks",
+		actionLabel: "View sample returns",
 	},
 	{
 		icon: "🏦",
@@ -16,6 +19,8 @@ const investmentOptions = [
 		description:
 			"A simple way to diversify across assets while relying on expert fund management.",
 		tag: "Low effort",
+		actionHref: "/calculator?category=mutual-funds",
+		actionLabel: "View sample returns",
 	},
 	{
 		icon: "📊",
@@ -24,6 +29,8 @@ const investmentOptions = [
 		description:
 			"Track major indices or sectors with flexible, low-cost investment vehicles.",
 		tag: "Diversified",
+		actionHref: "/calculator?category=etfs",
+		actionLabel: "View sample returns",
 	},
 	{
 		icon: "💰",
@@ -32,6 +39,8 @@ const investmentOptions = [
 		description:
 			"Build a low-risk portfolio with predictable interest and capital protection.",
 		tag: "Safe",
+		actionHref: "/calculator?category=fixed-deposits",
+		actionLabel: "View rates & calculate",
 	},
 ];
 
@@ -63,22 +72,7 @@ export default function Home() {
 	return (
 		<main className="page-shell">
 			<div className="site-surface">
-				<header className="topbar">
-					<nav className="nav container">
-						<div className="brand-wrap">
-							<div className="brand-mark">I</div>
-							<div className="brand-name">Investment Instructor</div>
-						</div>
-
-						<div className="nav-links">
-							<a href="/">Home</a>
-							<a href="/investments">Investments</a>
-							<a href="/news">Latest News</a>
-						</div>
-
-						<button className="primary-button small-button">Get Started</button>
-					</nav>
-				</header>
+				<SiteHeader />
 
 				<section className="hero container">
 					<div className="hero-copy">
@@ -90,8 +84,12 @@ export default function Home() {
 						</p>
 
 						<div className="hero-actions">
-							<button className="primary-button">Explore Investments</button>
-							<button className="secondary-button">See Latest News</button>
+							<Link className="primary-button" href="/investments">
+								Explore Investments
+							</Link>
+							<Link className="secondary-button" href="/news">
+								See Latest News
+							</Link>
 						</div>
 
 						<div className="metrics">
@@ -157,7 +155,12 @@ export default function Home() {
 									</div>
 									<p className="muted">{item.subtitle}</p>
 									<p>{item.description}</p>
-									<button className="text-button">Learn more</button>
+									<Link
+										className="text-button"
+										href={item.actionHref || "/calculator"}
+									>
+										{item.actionLabel || "Estimate returns"}
+									</Link>
 								</article>
 							))}
 						</div>
@@ -171,7 +174,9 @@ export default function Home() {
 								<span className="eyebrow">Latest news</span>
 								<h2>Stay informed on market trends and investment insights.</h2>
 							</div>
-							<button className="secondary-button">View all articles</button>
+							<Link className="secondary-button" href="/news">
+								View all articles
+							</Link>
 						</div>
 
 						<div className="news-grid">
@@ -181,9 +186,12 @@ export default function Home() {
 									<span className="news-date">{item.date}</span>
 									<h3>{item.title}</h3>
 									<p>{item.summary}</p>
-									<a href="#" className="news-link">
-										Read article →
-									</a>
+									<Link
+										href={`/news#${item.category.toLowerCase().replace(/\s+/g, "-")}`}
+										className="news-link"
+									>
+										Read more →
+									</Link>
 								</article>
 							))}
 						</div>

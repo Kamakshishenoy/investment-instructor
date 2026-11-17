@@ -1,3 +1,6 @@
+import Link from "next/link";
+import SiteHeader from "./site-header";
+
 const investmentOptions = [
   {
     icon: "📈",
@@ -6,6 +9,8 @@ const investmentOptions = [
     description:
       "Invest in strong companies with long-term potential and diversified sector exposure.",
     tag: "High growth",
+    actionHref: "/calculator?category=stocks",
+    actionLabel: "View sample returns",
   },
   {
     icon: "🏦",
@@ -14,6 +19,8 @@ const investmentOptions = [
     description:
       "A simple way to diversify across assets while relying on expert fund management.",
     tag: "Low effort",
+    actionHref: "/calculator?category=mutual-funds",
+    actionLabel: "View sample returns",
   },
   {
     icon: "📊",
@@ -22,6 +29,8 @@ const investmentOptions = [
     description:
       "Track major indices or sectors with flexible, low-cost investment vehicles.",
     tag: "Diversified",
+    actionHref: "/calculator?category=etfs",
+    actionLabel: "View sample returns",
   },
   {
     icon: "💰",
@@ -29,93 +38,53 @@ const investmentOptions = [
     subtitle: "Stable returns",
     description:
       "Build a low-risk portfolio with predictable interest and capital protection.",
-    tag: "Safe",
+    tag: "Lower risk",
+    actionHref: "/calculator?category=fixed-deposits",
+    actionLabel: "View rates & calculate",
   },
 ];
 
 export default function InvestmentsPage() {
   return (
-<<<<<<< HEAD
-    <main className="wireframe-investment-page">
-      <div className="investment-shell">
-        <header className="wireframe-header">
-          <div className="logo-chip">LOGO</div>
-          <button className="contact-btn">CONTACT US</button>
-        </header>
+    <main className="page-shell">
+      <div className="site-surface">
+        <SiteHeader />
+        <section className="section-wrap">
+          <div className="container">
+            <div className="section-heading">
+              <span className="eyebrow">Various investments</span>
+              <h1>Choose an investment path that fits your goals.</h1>
+              <p className="page-intro">
+                Explore each investment path to view sample annual-return data
+                or compare published bank fixed-deposit rates.
+              </p>
+            </div>
 
-        <section className="investment-panel">
-          <div className="title-bar">
-            <span className="mini-box" />
-            <h1>VARIOUS INVESTMENTS</h1>
-          </div>
-
-          <div className="field-group">
-            <label>BANKS/ORGANISATIONS:</label>
-            <div className="search-box" aria-label="Search banks or organisations" />
-          </div>
-
-          <div className="field-group">
-            <label>VARIOUS SCHEMES:</label>
-            <div className="search-box" aria-label="Search various schemes" />
-          </div>
-
-          <div className="field-group">
-            <label>WHAT EXACTLY IS THIS SCHEME:</label>
-            <div className="info-box">
-              <button className="info-button">MORE INFORMATION</button>
+            <div className="investment-grid">
+              {investmentOptions.map((item) => (
+                <article key={item.title} className="investment-card">
+                  <div className="card-icon" aria-hidden="true">
+                    {item.icon}
+                  </div>
+                  <div className="card-topline">
+                    <h2>{item.title}</h2>
+                    <span className="tag">{item.tag}</span>
+                  </div>
+                  <p className="muted">{item.subtitle}</p>
+                  <p>{item.description}</p>
+                  <Link
+                    className="text-button"
+                    href={item.actionHref || "/calculator"}
+                  >
+                    {item.actionLabel || "Estimate returns"}
+                  </Link>
+                </article>
+              ))}
             </div>
           </div>
-
-          <div className="calculator-block">
-            <a href="/calculator" className="calculator-btn-link">
-              <button className="calculator-btn">CALCULATOR</button>
-            </a>
-          </div>
         </section>
+
       </div>
-=======
-    <main className="page-shell">
-      <header className="topbar">
-        <nav className="nav container">
-          <div className="brand-wrap">
-            <div className="brand-mark">I</div>
-            <div className="brand-name">Investment Instructor</div>
-          </div>
-
-          <div className="nav-links">
-            <a href="/">Home</a>
-            <a href="/investments">Investments</a>
-            <a href="/news">Latest News</a>
-          </div>
-
-          <button className="primary-button small-button">Get Started</button>
-        </nav>
-      </header>
-
-      <section className="section-wrap">
-        <div className="container">
-          <div className="section-heading">
-            <span className="eyebrow">Various investments</span>
-            <h2>Choose the right investment path for your goals.</h2>
-          </div>
-
-          <div className="investment-grid">
-            {investmentOptions.map((item) => (
-              <article key={item.title} className="investment-card">
-                <div className="card-icon">{item.icon}</div>
-                <div className="card-topline">
-                  <h3>{item.title}</h3>
-                  <span className="tag">{item.tag}</span>
-                </div>
-                <p className="muted">{item.subtitle}</p>
-                <p>{item.description}</p>
-                <button className="text-button">Learn more</button>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
->>>>>>> kamakshi
     </main>
   );
 }
