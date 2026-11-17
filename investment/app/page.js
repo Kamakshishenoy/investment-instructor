@@ -61,66 +61,144 @@ const newsItems = [
 
 export default function Home() {
 	return (
-		<main className="wireframe-page">
-			<div className="wireframe-canvas">
-				<header className="wireframe-header">
-					<div className="logo-chip">LOGO</div>
-					<button className="contact-btn">CONTACT US</button>
+		<main className="page-shell">
+			<div className="site-surface">
+				<header className="topbar">
+					<nav className="nav container">
+						<div className="brand-wrap">
+							<div className="brand-mark">I</div>
+							<div className="brand-name">Investment Instructor</div>
+						</div>
+
+						<div className="nav-links">
+							<a href="/">Home</a>
+							<a href="/investments">Investments</a>
+							<a href="/news">Latest News</a>
+						</div>
+
+						<button className="primary-button small-button">Get Started</button>
+					</nav>
 				</header>
 
-				<section className="hero-stage">
-					<div className="illustration">
-						<div className="growth-line" aria-hidden="true" />
+				<section className="hero container">
+					<div className="hero-copy">
+						<span className="eyebrow">Smart investing starts here</span>
+						<h1>Build wealth with clarity, strategy, and confidence.</h1>
+						<p>
+							Discover investment opportunities, learn practical finance principles,
+							and stay informed with market updates designed for everyday investors.
+						</p>
 
-						<div className="coin-stack stack-1" aria-hidden="true">
-							<span />
-							<span />
-							<span />
-						</div>
-						<div className="coin-stack stack-2" aria-hidden="true">
-							<span />
-							<span />
-							<span />
-						</div>
-						<div className="coin-stack stack-3" aria-hidden="true">
-							<span />
-							<span />
-							<span />
-						</div>
-						<div className="coin-stack stack-4" aria-hidden="true">
-							<span />
-							<span />
-							<span />
+						<div className="hero-actions">
+							<button className="primary-button">Explore Investments</button>
+							<button className="secondary-button">See Latest News</button>
 						</div>
 
-						<div className="plant" aria-hidden="true">
-							<span className="leaf leaf-1" />
-							<span className="leaf leaf-2" />
-							<span className="leaf leaf-3" />
-							<span className="stem" />
+						<div className="metrics">
+							<div>
+								<strong>25K+</strong>
+								<span>Investors guided</span>
+							</div>
+							<div>
+								<strong>4.9/5</strong>
+								<span>User satisfaction</span>
+							</div>
+							<div>
+								<strong>120+</strong>
+								<span>Learning resources</span>
+							</div>
+						</div>
+					</div>
+
+					<div className="hero-visual" aria-label="Portfolio overview">
+						<div className="chart-card main-card">
+							<div className="card-head">
+								<span>Portfolio Growth</span>
+								<span className="growth-pill">+18.4%</span>
+							</div>
+
+							<div className="chart-bars">
+								<span style={{ height: "36%" }} />
+								<span style={{ height: "52%" }} />
+								<span style={{ height: "48%" }} />
+								<span style={{ height: "72%" }} />
+								<span style={{ height: "68%" }} />
+								<span style={{ height: "84%" }} />
+								<span style={{ height: "100%" }} />
+							</div>
 						</div>
 
-						<div className="person" aria-hidden="true">
-							<span className="head" />
-							<span className="body" />
-							<span className="arm arm-left" />
-							<span className="arm arm-right" />
-							<span className="laptop" />
+						<div className="mini-card floating-card one">
+							<label>Monthly Return</label>
+							<strong>$12,480</strong>
+						</div>
+
+						<div className="mini-card floating-card two">
+							<label>Risk Balance</label>
+							<strong>Moderate</strong>
 						</div>
 					</div>
 				</section>
 
-				<nav className="nav-pills" aria-label="Main navigation">
-					<span>For Beginners</span>
-					<span>Various Investments</span>
-					<span>Insurance</span>
-					<span>Latest News</span>
-				</nav>
+				<section className="section-wrap">
+					<div className="container">
+						<div className="section-heading">
+							<span className="eyebrow">Various investments</span>
+							<h2>Choose the right investment path for your goals.</h2>
+						</div>
 
-				<div className="content-split">
-					<div className="content-panel left-panel" />
-					<div className="content-panel right-panel" />
-				</div>
+						<div className="investment-grid">
+							{investmentOptions.map((item) => (
+								<article key={item.title} className="investment-card">
+									<div className="card-icon">{item.icon}</div>
+									<div className="card-topline">
+										<h3>{item.title}</h3>
+										<span className="tag">{item.tag}</span>
+									</div>
+									<p className="muted">{item.subtitle}</p>
+									<p>{item.description}</p>
+									<button className="text-button">Learn more</button>
+								</article>
+							))}
+						</div>
+					</div>
+				</section>
+
+				<section className="section-wrap alt-section">
+					<div className="container">
+						<div className="section-heading news-heading">
+							<div>
+								<span className="eyebrow">Latest news</span>
+								<h2>Stay informed on market trends and investment insights.</h2>
+							</div>
+							<button className="secondary-button">View all articles</button>
+						</div>
+
+						<div className="news-grid">
+							{newsItems.map((item) => (
+								<article key={item.title} className="news-card">
+									<span className="news-category">{item.category}</span>
+									<span className="news-date">{item.date}</span>
+									<h3>{item.title}</h3>
+									<p>{item.summary}</p>
+									<a href="#" className="news-link">
+										Read article →
+									</a>
+								</article>
+							))}
+						</div>
+					</div>
+				</section>
+
+				<footer className="footer">
+					<div className="container footer-inner">
+						<div className="brand-wrap">
+							<div className="brand-mark">I</div>
+							<div className="brand-name">Investment Instructor</div>
+						</div>
+						<p>Education-driven investing for smarter financial decisions.</p>
+					</div>
+				</footer>
 			</div>
 		</main>
 	);
