@@ -12,7 +12,9 @@ export default function SiteHeader() {
         <div className="nav-links">
           <Link href="/">Home</Link>
           <Link href="/investments">Investments</Link>
+          <Link href="/insurance">Insurance</Link>
           <Link href="/news">Latest News</Link>
+          <Link href="/newsletter">Newsletter</Link>
           <Link href="/calculator">Calculator</Link>
         </div>
 

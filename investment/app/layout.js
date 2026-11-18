@@ -1,4 +1,5 @@
 import "./globals.css";
+import { InsuranceProvider } from "@/context/InsuranceContext";
 
 export const metadata = {
   title: "Investment Instructor",
@@ -8,7 +9,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <InsuranceProvider>{children}</InsuranceProvider>
+      </body>
     </html>
   );
 }
