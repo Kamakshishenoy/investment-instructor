@@ -38,12 +38,12 @@ Open [http://localhost:3000](http://localhost:3000). Before using account or cha
 2. Enable **Authentication → Sign-in method → Email/Password** and **Google**. Configure the authorized domains for local development and production.
 3. Create a **Realtime Database** and copy its database URL.
 4. Copy the web app configuration values to the `NEXT_PUBLIC_FIREBASE_*` entries in `.env.local`. These are Firebase client configuration values and are necessarily visible to the browser; do not put Firebase Admin credentials or service-account keys here.
-5. In Realtime Database → Rules, publish the rules from `database.rules.json`. The rules deny access by default and permit only an authenticated user to access `/users/{their-auth-uid}/portfolio`. They validate the portfolio record fields. Keep these rules enabled in production.
+5. In Realtime Database → Rules, publish the rules from `database.rules.json`. The rules deny access by default and permit only an authenticated user to access `/users/{their-auth-uid}/portfolio`. They validate the portfolio record fields. Do not use Firebase's open test-mode rules: the browser SDK relies on the deployed database rules for privacy. Before adding private data, verify that an unauthenticated read is denied.
 6. Firebase may also require enabling the Google provider's OAuth consent configuration and adding your deployed domain to Authorized domains.
 
 ## Gemini configuration
 
-Create a key in [Google AI Studio](https://aistudio.google.com/app/apikey) and set `GEMINI_API_KEY` in `.env.local`. `GEMINI_MODEL` defaults to `gemini-2.5-flash`. These are server-only variables; do not prefix them with `NEXT_PUBLIC_`. The chatbot returns a clear configuration error when the key is absent.
+Create a key in [Google AI Studio](https://aistudio.google.com/app/apikey) and set `GEMINI_API_KEY` in `.env.local`. `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite`. These are server-only variables; do not prefix them with `NEXT_PUBLIC_`. The chatbot returns a clear configuration error when the key is absent.
 
 ## Environment variables
 
