@@ -1,0 +1,17 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        "portfolio": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid",
+          "$recordId": {
+            ".validate": "newData.hasChildren(['name', 'type', 'amount', 'purchaseDate', 'notes', 'updatedAt']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 100 && newData.child('type').isString() && (newData.child('type').val() === 'Stocks' || newData.child('type').val() === 'Mutual funds' || newData.child('type').val() === 'ETFs' || newData.child('type').val() === 'Fixed deposits' || newData.child('type').val() === 'PPF / NPS' || newData.child('type').val() === 'Other') && newData.child('amount').isNumber() && newData.child('amount').val() > 0 && newData.child('purchaseDate').isString() && newData.child('notes').isString() && newData.child('notes').val().length <= 500 && newData.child('updatedAt').isNumber()"
+          }
+        }
+      }
+    }
+  }
+}

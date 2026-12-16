@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SiteHeader from "./site-header";
+import MarketSnapshot from "@/components/market/MarketSnapshot";
 
 const investmentOptions = [
 	{
@@ -137,6 +138,8 @@ export default function Home() {
 						</div>
 					</div>
 				</section>
+
+				<MarketSnapshot />
 
 				<section className="section-wrap">
 					<div className="container">
